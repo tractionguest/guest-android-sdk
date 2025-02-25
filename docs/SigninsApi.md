@@ -107,7 +107,7 @@ Name | Type | Description  | Notes
 
 ## getSignins
 
-> PaginatedSigninsList getSignins(locationIds, withColours, query, withAcknowledged, withSignedIn, signinBefore, signinAfter, limit, offset, querySort, include)
+> PaginatedSigninsList getSignins(locationIds, withColours, query, withAcknowledged, withSignedIn, signinBefore, signinAfter, limit, offset, querySort, include, includeAnonymized)
 
 List all Signins
 
@@ -131,8 +131,9 @@ Integer limit = null; // Integer | Limits the results to a specified number, def
 Integer offset = null; // Integer | Offsets the results to a specified number, defaults to 0
 String querySort = null; // String | Allows you to override ordering by most relevant results when querying
 String include = null; // String | A list of comma-separated related models to include
+Boolean includeAnonymized = null; // Boolean | Set this flag to `true` to include anonymized signins in the response
 try {
-    PaginatedSigninsList result = apiInstance.getSignins(locationIds, withColours, query, withAcknowledged, withSignedIn, signinBefore, signinAfter, limit, offset, querySort, include);
+    PaginatedSigninsList result = apiInstance.getSignins(locationIds, withColours, query, withAcknowledged, withSignedIn, signinBefore, signinAfter, limit, offset, querySort, include, includeAnonymized);
     System.out.println(result);
 } catch (ApiException e) {
     System.err.println("Exception when calling SigninsApi#getSignins");
@@ -156,6 +157,7 @@ Name | Type | Description  | Notes
  **offset** | **Integer**| Offsets the results to a specified number, defaults to 0 | [optional] [default to null]
  **querySort** | **String**| Allows you to override ordering by most relevant results when querying | [optional] [default to null] [enum: signin_timestamp_desc, signin_timestamp_asc]
  **include** | **String**| A list of comma-separated related models to include | [optional] [default to null]
+ **includeAnonymized** | **Boolean**| Set this flag to &#x60;true&#x60; to include anonymized signins in the response | [optional] [default to null]
 
 ### Return type
 
@@ -187,7 +189,7 @@ Update, acknowledge, or &#x60;Signout&#x60; a &#x60;Signin&#x60;
 
 SigninsApi apiInstance = new SigninsApi();
 String signinId = null; // String | 
-SigninUpdateParams signinUpdateParams = {"is_signed_out":true,"is_acknowledged":true,"is_accounted_for":true}; // SigninUpdateParams | The only updatable values for a `Signin` are `badge_number`, `badge_returned`, `is_accounted_for`, `is_signed_out`, and `is_acknowledged`.  `is_signed_out` and `is_acknowledged` are pseudo attributes that once set to true, are irreversible.
+SigninUpdateParams signinUpdateParams = {"is_signed_out":true,"is_acknowledged":true,"is_accounted_for":true}; // SigninUpdateParams | The only updatable values for a `Signin` are `badge_number`, `badge_returned`, `is_accounted_for`, `is_signed_out`, and `is_acknowledged`. `is_signed_out` and `is_acknowledged` are pseudo attributes that once set to true, are irreversible.
 String idempotencyKey = null; // String | An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it's submitted. We store idempotency keys for only 24 hours. Any `Idempotency-Key` shorter than 10 characters will be ignored
 try {
     SigninDetail result = apiInstance.updateSignin(signinId, signinUpdateParams, idempotencyKey);
@@ -204,7 +206,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **signinId** | **String**|  | [default to null]
- **signinUpdateParams** | [**SigninUpdateParams**](SigninUpdateParams.md)| The only updatable values for a &#x60;Signin&#x60; are &#x60;badge_number&#x60;, &#x60;badge_returned&#x60;, &#x60;is_accounted_for&#x60;, &#x60;is_signed_out&#x60;, and &#x60;is_acknowledged&#x60;.  &#x60;is_signed_out&#x60; and &#x60;is_acknowledged&#x60; are pseudo attributes that once set to true, are irreversible. |
+ **signinUpdateParams** | [**SigninUpdateParams**](SigninUpdateParams.md)| The only updatable values for a &#x60;Signin&#x60; are &#x60;badge_number&#x60;, &#x60;badge_returned&#x60;, &#x60;is_accounted_for&#x60;, &#x60;is_signed_out&#x60;, and &#x60;is_acknowledged&#x60;. &#x60;is_signed_out&#x60; and &#x60;is_acknowledged&#x60; are pseudo attributes that once set to true, are irreversible. |
  **idempotencyKey** | **String**| An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it&#39;s submitted. We store idempotency keys for only 24 hours. Any &#x60;Idempotency-Key&#x60; shorter than 10 characters will be ignored | [optional] [default to null]
 
 ### Return type
