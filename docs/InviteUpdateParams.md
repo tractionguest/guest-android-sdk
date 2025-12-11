@@ -21,6 +21,8 @@ Name | Type | Description | Notes
 **email** | **String** |  |  [optional]
 **company** | **String** |  |  [optional]
 **groupVisitId** | **Integer** |  |  [optional]
+**licensePlate** | **String** |  |  [optional]
+**parkingStall** | [**InviteCreateParamsParkingStall**](InviteCreateParamsParkingStall.md) |  |  [optional]
 
 
 
