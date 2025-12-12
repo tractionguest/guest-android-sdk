@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **lastName** | **String** |  | 
 **firstName** | **String** |  | 
 **groupVisit** | [**GroupVisit**](GroupVisit.md) |  |  [optional]
+**assignedStall** | [**AssignedStall**](AssignedStall.md) |  |  [optional]
 
 
 ## Enum: WatchlistColourEnum
