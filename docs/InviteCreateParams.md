@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **notificationTriggers** | [**List&lt;NotificationTriggerCreateParams&gt;**](NotificationTriggerCreateParams.md) |  |  [optional]
 **firstName** | **String** |  | 
 **emailTemplateId** | **Integer** |  |  [optional]
+**flexValues** | [**List&lt;FlexValue&gt;**](FlexValue.md) |  |  [optional]
 **customFields** | [**List&lt;CustomField&gt;**](CustomField.md) |  |  [optional]
 **hostIds** | **List&lt;Integer&gt;** |  |  [optional]
 **watchlistColour** | [**WatchlistColourEnum**](#WatchlistColourEnum) |  |  [optional]
@@ -20,6 +21,8 @@ Name | Type | Description | Notes
 **email** | **String** |  | 
 **company** | **String** |  |  [optional]
 **groupVisitId** | **Integer** |  |  [optional]
+**licensePlate** | **String** |  |  [optional]
+**parkingStall** | [**InviteCreateParamsParkingStall**](InviteCreateParamsParkingStall.md) |  |  [optional]
 
 
 ## Enum: WatchlistColourEnum
