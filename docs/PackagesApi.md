@@ -5,7 +5,7 @@ All URIs are relative to *https://us.tractionguest.com/api/v3*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createPackage**](PackagesApi.md#createPackage) | **POST** /packages | Create package
-[**deletePackage**](PackagesApi.md#deletePackage) | **DELETE** /packages/{package_id} | 
+[**deletePackage**](PackagesApi.md#deletePackage) | **DELETE** /packages/{package_id} | Delete Package
 [**getPackage**](PackagesApi.md#getPackage) | **GET** /packages/{package_id} | Get Package
 [**getPackages**](PackagesApi.md#getPackages) | **GET** /packages | Get packages
 [**updatePackage**](PackagesApi.md#updatePackage) | **PUT** /packages/{package_id} | Update Package
@@ -62,7 +62,7 @@ Name | Type | Description  | Notes
 
 > deletePackage(packageId, idempotencyKey)
 
-
+Delete Package
 
 Delete a pacakge
 

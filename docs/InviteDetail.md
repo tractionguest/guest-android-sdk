@@ -24,10 +24,19 @@ Name | Type | Description | Notes
 **createdAt** | [**Date**](Date.md) |  |  [optional]
 **company** | **String** |  |  [optional]
 **checkedIn** | **Boolean** |  |  [optional]
+**status** | [**StatusEnum**](#StatusEnum) | &#39;registered&#39; once the guest completed the registration portal form, otherwise &#39;invited&#39;. |  [optional]
 **groupVisit** | [**GroupVisit**](GroupVisit.md) |  |  [optional]
+**licensePlate** | **String** |  |  [optional]
+**assignedStall** | [**AssignedStall**](AssignedStall.md) |  |  [optional]
 
 
 ## Enum: WatchlistColourEnum
+
+Name | Value
+---- | -----
+
+
+## Enum: StatusEnum
 
 Name | Value
 ---- | -----
