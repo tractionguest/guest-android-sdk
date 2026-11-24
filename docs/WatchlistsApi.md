@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**deleteWatchlist**](WatchlistsApi.md#deleteWatchlist) | **DELETE** /watchlists/{watchlist_id} | Deletes a Watchlist
 [**getWatchlist**](WatchlistsApi.md#getWatchlist) | **GET** /watchlists/{watchlist_id} | Get a Watchlist
 [**getWatchlists**](WatchlistsApi.md#getWatchlists) | **GET** /watchlists | List all Watchlists
+[**importWatchlists**](WatchlistsApi.md#importWatchlists) | **POST** /watchlists/import | Import Watchlists from a CSV
 [**updateWatchlist**](WatchlistsApi.md#updateWatchlist) | **PUT** /watchlists/{watchlist_id} | Update a Watchlist
 
 
@@ -27,7 +28,7 @@ Create a new &#x60;Watchlist&#x60; record. Please note, every action taken again
 //import GuestSDK.WatchlistsApi;
 
 WatchlistsApi apiInstance = new WatchlistsApi();
-WatchlistCreateParams watchlistCreateParams = {"colour":"GREEN","email":"some text","first_name":"some text","last_name":"some text","notes":"some text","aliases":["some text","some text"],"base64_image":"base 64 encoded image","driver_license":"some text"}; // WatchlistCreateParams | The new `Watchlist` to create
+WatchlistCreateParams watchlistCreateParams = {"colour":"GREEN","email":"some text","first_name":"some text","last_name":"some text","notes":"some text","aliases":["some text","some text"],"base64_image":"aGVsbG8=","driver_license":"some text"}; // WatchlistCreateParams | The new `Watchlist` to create
 String idempotencyKey = null; // String | An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it's submitted. We store idempotency keys for only 24 hours. Any `Idempotency-Key` shorter than 10 characters will be ignored
 try {
     Watchlist result = apiInstance.createWatchlist(watchlistCreateParams, idempotencyKey);
@@ -173,7 +174,7 @@ WatchlistsApi apiInstance = new WatchlistsApi();
 Integer limit = null; // Integer | Limits the results to a specified number, defaults to 50
 Integer offset = null; // Integer | Offsets the results to a specified number, defaults to 0
 String query = null; // String | Query the results by `first_name`, `last_name`, `email`, `colour`, and `notes` all at once.
-String withColours = null; // String | A comma separated list of case-insensitive colour values. i.e., `red`, `green`, `yellow`, and `orange`
+String withColours = null; // String | A comma separated list of case-insensitive colour values. i.e., `red`, `green`, `yellow`, `orange`, and `safe`
 String include = null; // String | A list of comma-separated related models to include
 try {
     PaginatedWatchlistList result = apiInstance.getWatchlists(limit, offset, query, withColours, include);
@@ -192,7 +193,7 @@ Name | Type | Description  | Notes
  **limit** | **Integer**| Limits the results to a specified number, defaults to 50 | [optional] [default to null]
  **offset** | **Integer**| Offsets the results to a specified number, defaults to 0 | [optional] [default to null]
  **query** | **String**| Query the results by &#x60;first_name&#x60;, &#x60;last_name&#x60;, &#x60;email&#x60;, &#x60;colour&#x60;, and &#x60;notes&#x60; all at once. | [optional] [default to null]
- **withColours** | **String**| A comma separated list of case-insensitive colour values. i.e., &#x60;red&#x60;, &#x60;green&#x60;, &#x60;yellow&#x60;, and &#x60;orange&#x60; | [optional] [default to null]
+ **withColours** | **String**| A comma separated list of case-insensitive colour values. i.e., &#x60;red&#x60;, &#x60;green&#x60;, &#x60;yellow&#x60;, &#x60;orange&#x60;, and &#x60;safe&#x60; | [optional] [default to null]
  **include** | **String**| A list of comma-separated related models to include | [optional] [default to null]
 
 ### Return type
@@ -206,6 +207,54 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## importWatchlists
+
+> BatchJob importWatchlists(watchlistImportParams, idempotencyKey)
+
+Import Watchlists from a CSV
+
+Creates a batch of &#x60;Watchlist&#x60; records from a CSV in an async queue. The CSV is validated before anything is queued, and the number of rows is capped by the account&#39;s watchlist CSV upload limit. Please note, every action taken against this endpoint is recorded in the audit log.
+
+### Example
+
+```java
+// Import classes:
+//import GuestSDK.WatchlistsApi;
+
+WatchlistsApi apiInstance = new WatchlistsApi();
+WatchlistImportParams watchlistImportParams = {"csv_data":"first_name,last_name,email,colour,notes\nJane,Doe,jane.doe@example.com,RED,Do not admit\nJohn,Smith,,GREEN,"}; // WatchlistImportParams | The CSV of `Watchlist` records to import
+String idempotencyKey = null; // String | An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it's submitted. We store idempotency keys for only 24 hours. Any `Idempotency-Key` shorter than 10 characters will be ignored
+try {
+    BatchJob result = apiInstance.importWatchlists(watchlistImportParams, idempotencyKey);
+    System.out.println(result);
+} catch (ApiException e) {
+    System.err.println("Exception when calling WatchlistsApi#importWatchlists");
+    e.printStackTrace();
+}
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **watchlistImportParams** | [**WatchlistImportParams**](WatchlistImportParams.md)| The CSV of &#x60;Watchlist&#x60; records to import |
+ **idempotencyKey** | **String**| An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it&#39;s submitted. We store idempotency keys for only 24 hours. Any &#x60;Idempotency-Key&#x60; shorter than 10 characters will be ignored | [optional] [default to null]
+
+### Return type
+
+[**BatchJob**](BatchJob.md)
+
+### Authorization
+
+[TractionGuestAuth](../README.md#TractionGuestAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
@@ -225,7 +274,7 @@ Update an existing &#x60;Watchlist&#x60; record. Every operation against this en
 
 WatchlistsApi apiInstance = new WatchlistsApi();
 String watchlistId = null; // String | 
-WatchlistCreateParams watchlistCreateParams = {"colour":"YELLOW","email":"some text","first_name":"some text","last_name":"some text","notes":"some text","aliases":["some text","some text"],"base64_image":"base 64 encoded image","driver_license":"some text"}; // WatchlistCreateParams | The watchlist record attributes to update
+WatchlistCreateParams watchlistCreateParams = {"colour":"YELLOW","email":"some text","first_name":"some text","last_name":"some text","notes":"some text","aliases":["some text","some text"],"base64_image":"aGVsbG8=","driver_license":"some text"}; // WatchlistCreateParams | The watchlist record attributes to update
 String idempotencyKey = null; // String | An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it's submitted. We store idempotency keys for only 24 hours. Any `Idempotency-Key` shorter than 10 characters will be ignored
 try {
     Watchlist result = apiInstance.updateWatchlist(watchlistId, watchlistCreateParams, idempotencyKey);
