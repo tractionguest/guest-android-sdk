@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## getLocation
 
-> Location getLocation(locationId)
+> LocationDetail getLocation(locationId)
 
 Get the details of a location
 
@@ -26,7 +26,7 @@ Gets details of a single instance of &#x60;Location&#x60;.
 LocationsApi apiInstance = new LocationsApi();
 String locationId = null; // String | 
 try {
-    Location result = apiInstance.getLocation(locationId);
+    LocationDetail result = apiInstance.getLocation(locationId);
     System.out.println(result);
 } catch (ApiException e) {
     System.err.println("Exception when calling LocationsApi#getLocation");
@@ -43,7 +43,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Location**](Location.md)
+[**LocationDetail**](LocationDetail.md)
 
 ### Authorization
 

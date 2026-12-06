@@ -6,7 +6,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**locations** | [**List&lt;Location&gt;**](Location.md) |  | 
+**locations** | [**List&lt;LocationDetail&gt;**](LocationDetail.md) |  | 
 **pagination** | [**Pagination**](Pagination.md) |  | 
 
 
