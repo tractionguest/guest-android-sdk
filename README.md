@@ -108,12 +108,21 @@ Class | Method | HTTP request | Description
 *LocationsApi* | [**getLocation**](docs/LocationsApi.md#getLocation) | **GET** /locations/{location_id} | Get the details of a location
 *LocationsApi* | [**getLocations**](docs/LocationsApi.md#getLocations) | **GET** /locations | List all Locations
 *PackagesApi* | [**createPackage**](docs/PackagesApi.md#createPackage) | **POST** /packages | Create package
-*PackagesApi* | [**deletePackage**](docs/PackagesApi.md#deletePackage) | **DELETE** /packages/{package_id} | 
+*PackagesApi* | [**deletePackage**](docs/PackagesApi.md#deletePackage) | **DELETE** /packages/{package_id} | Delete Package
 *PackagesApi* | [**getPackage**](docs/PackagesApi.md#getPackage) | **GET** /packages/{package_id} | Get Package
 *PackagesApi* | [**getPackages**](docs/PackagesApi.md#getPackages) | **GET** /packages | Get packages
 *PackagesApi* | [**updatePackage**](docs/PackagesApi.md#updatePackage) | **PUT** /packages/{package_id} | Update Package
+*ParkingApi* | [**getParkingLotAvailableStalls**](docs/ParkingApi.md#getParkingLotAvailableStalls) | **GET** /parking_lots/{parking_lot_id}/available_stalls | Get available stalls for stall type
+*ParkingApi* | [**getParkingLots**](docs/ParkingApi.md#getParkingLots) | **GET** /parking_lots | Get parking lots
+*ParkingApi* | [**getParkingStalls**](docs/ParkingApi.md#getParkingStalls) | **GET** /parking_lots/{parking_lot_id}/parking_stalls | Get stalls of parking lot
 *RegistrationsApi* | [**getRegistration**](docs/RegistrationsApi.md#getRegistration) | **GET** /registrations/{registration_id} | Get a Registration
 *RegistrationsApi* | [**getRegistrations**](docs/RegistrationsApi.md#getRegistrations) | **GET** /registrations | List all Registrations
+*ScreeningProvidersApi* | [**createScreeningProvider**](docs/ScreeningProvidersApi.md#createScreeningProvider) | **POST** /screening_providers | Connect a ScreeningProvider
+*ScreeningProvidersApi* | [**deleteScreeningProvider**](docs/ScreeningProvidersApi.md#deleteScreeningProvider) | **DELETE** /screening_providers/{screening_provider_id} | Disconnect a ScreeningProvider
+*ScreeningProvidersApi* | [**getScreeningProvider**](docs/ScreeningProvidersApi.md#getScreeningProvider) | **GET** /screening_providers/{screening_provider_id} | Get a ScreeningProvider
+*ScreeningProvidersApi* | [**getScreeningProviders**](docs/ScreeningProvidersApi.md#getScreeningProviders) | **GET** /screening_providers | List all ScreeningProviders
+*ScreeningProvidersApi* | [**getScreeningProvidersUsage**](docs/ScreeningProvidersApi.md#getScreeningProvidersUsage) | **GET** /screening_providers/usage | Read ScreeningProvider credit usage
+*ScreeningProvidersApi* | [**updateScreeningProvider**](docs/ScreeningProvidersApi.md#updateScreeningProvider) | **PUT** /screening_providers/{screening_provider_id} | Update a ScreeningProvider
 *SigninsApi* | [**createSignin**](docs/SigninsApi.md#createSignin) | **POST** /signins | Create Signin
 *SigninsApi* | [**getSignin**](docs/SigninsApi.md#getSignin) | **GET** /signins/{signin_id} | Get a Signin
 *SigninsApi* | [**getSignins**](docs/SigninsApi.md#getSignins) | **GET** /signins | List all Signins
@@ -128,6 +137,7 @@ Class | Method | HTTP request | Description
 
 ## Documentation for Models
 
+ - [AssignedStall](docs/AssignedStall.md)
  - [AuditLog](docs/AuditLog.md)
  - [AuditLogChange](docs/AuditLogChange.md)
  - [BatchJob](docs/BatchJob.md)
@@ -140,6 +150,7 @@ Class | Method | HTTP request | Description
  - [Error](docs/Error.md)
  - [ErrorsList](docs/ErrorsList.md)
  - [ExternalWatchlistResult](docs/ExternalWatchlistResult.md)
+ - [FlexValue](docs/FlexValue.md)
  - [GroupVisit](docs/GroupVisit.md)
  - [GroupVisitCreateParams](docs/GroupVisitCreateParams.md)
  - [GroupVisitUpdateParams](docs/GroupVisitUpdateParams.md)
@@ -152,6 +163,7 @@ Class | Method | HTTP request | Description
  - [InternalWatchlistResult](docs/InternalWatchlistResult.md)
  - [Invite](docs/Invite.md)
  - [InviteCreateParams](docs/InviteCreateParams.md)
+ - [InviteCreateParamsParkingStall](docs/InviteCreateParamsParkingStall.md)
  - [InviteDetail](docs/InviteDetail.md)
  - [InviteUpdateParams](docs/InviteUpdateParams.md)
  - [InviteWatchlist](docs/InviteWatchlist.md)
@@ -168,13 +180,25 @@ Class | Method | HTTP request | Description
  - [PaginatedInvitesList](docs/PaginatedInvitesList.md)
  - [PaginatedLocationsList](docs/PaginatedLocationsList.md)
  - [PaginatedPackagesList](docs/PaginatedPackagesList.md)
+ - [PaginatedParkingLotsList](docs/PaginatedParkingLotsList.md)
+ - [PaginatedParkingStallsList](docs/PaginatedParkingStallsList.md)
  - [PaginatedRegistrationsList](docs/PaginatedRegistrationsList.md)
+ - [PaginatedScreeningProvidersList](docs/PaginatedScreeningProvidersList.md)
  - [PaginatedSigninsList](docs/PaginatedSigninsList.md)
  - [PaginatedWatchlistList](docs/PaginatedWatchlistList.md)
  - [Pagination](docs/Pagination.md)
+ - [ParkingLot](docs/ParkingLot.md)
+ - [ParkingLotAvailableStalls](docs/ParkingLotAvailableStalls.md)
+ - [ParkingStall](docs/ParkingStall.md)
  - [PermissionGroup](docs/PermissionGroup.md)
  - [Registration](docs/Registration.md)
  - [RegistrationDetail](docs/RegistrationDetail.md)
+ - [ScreeningProvider](docs/ScreeningProvider.md)
+ - [ScreeningProviderCreateParams](docs/ScreeningProviderCreateParams.md)
+ - [ScreeningProviderSetting](docs/ScreeningProviderSetting.md)
+ - [ScreeningProviderUpdateParams](docs/ScreeningProviderUpdateParams.md)
+ - [ScreeningProviderUsage](docs/ScreeningProviderUsage.md)
+ - [ScreeningProvidersUsageList](docs/ScreeningProvidersUsageList.md)
  - [SignableDocument](docs/SignableDocument.md)
  - [Signin](docs/Signin.md)
  - [SigninAcknowledgement](docs/SigninAcknowledgement.md)
@@ -205,5 +229,5 @@ It's recommended to create an instance of `ApiClient` per thread in a multithrea
 
 ## Author
 
-support@tractionguest.com
+support@signinsolutions.com
 
